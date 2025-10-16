@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tender & Fierce - Expressive Arts Journey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Tender palette */
+            --tender-pink: #FFB5D8;
+            --tender-lavender: #E6D5F5;
+            --tender-peach: #FFDAB9;
+            --tender-mint: #D4F1E8;
+            --tender-cream: #FFF9F0;
+            
+            /* Fierce palette */
+            --fierce-crimson: #DC2626;
+            --fierce-gold: #F59E0B;
+            --fierce-emerald: #059669;
+            --fierce-sapphire: #2563EB;
+            --fierce-midnight: #1E1B4B;
+            
+            /* Balanced neutrals */
+            --pearl: #F8FAFC;
+            --slate: #475569;
+            --midnight: #1E293B;
+            
+            /* Gradients */
+            --gradient-tender: linear-gradient(135deg, #FFB5D8 0%, #E6D5F5 50%, #D4F1E8 100%);
+            --gradient-fierce: linear-gradient(135deg, #DC2626 0%, #F59E0B 50%, #059669 100%);
+            --gradient-balanced: linear-gradient(90deg, 
+                #FFB5D8 0%, #E6D5F5 25%, 
+                #DC2626 50%, 
+                #E6D5F5 75%, #D4F1E8 100%);
+            --gradient-glow: radial-gradient(circle at center, rgba(220, 38, 38, 0.15), transparent 70%);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #FFF9F0 0%, #F8FAFC 50%, #E6D5F5 100%);
+            min-height: 100vh;
+            color: var(--midnight);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Enhanced floating background elements with duality */
+        .bg-element {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-tender {
+            animation: floatTender 25s infinite ease-in-out;
+        }
+
+        .bg-fierce {
+            animation: floatFierce 20s infinite ease-in-out;
+        }
+
+        .bg-element1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, #FFB5D8, #E6D5F5);
+            top: -150px;
+            left: -150px;
+        }
+
+        .bg-element2 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, #DC2626, #F59E0B);
+            bottom: -200px;
+            right: -200px;
+        }
+
+        .bg-element3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, #D4F1E8, #E6D5F5);
+            top: 40%;
+            left: 60%;
+        }
+
+        .bg-element4 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, #059669, #2563EB);
+            top: 60%;
+            right: 70%;
+        }
+
+        @keyframes floatTender {
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.2; }
+            25% { transform: translate(20px, -20px) scale(1.1); opacity: 0.25; }
+            50% { transform: translate(-10px, 10px) scale(0.95); opacity: 0.15; }
+            75% { transform: translate(15px, 5px) scale(1.05); opacity: 0.22; }
+        }
+
+        @keyframes floatFierce {
+            0%, 100% { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 0.2; }
+            33% { transform: translate(-25px, 15px) scale(1.15) rotate(5deg); opacity: 0.28; }
+            66% { transform: translate(20px, -10px) scale(0.9) rotate(-5deg); opacity: 0.18; }
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+            animation: pageEnter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes pageEnter {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px) scale(0.98);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Enhanced Header */
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: headerEnter 1s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes headerEnter {
+            from { opacity: 0; transform: translateY(-40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: var(--gradient-balanced);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: var(--slate);
+            font-weight: 400;
+            letter-spacing: 0.5px;
+            margin-top: 0.5rem;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: var(--slate);
+            opacity: 0.8;
+            margin-top: 0.5rem;
+            font-style: italic;
+        }
+
+        /* Enhanced Navigation Pills with duality */
+        .nav-pills {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-pill {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid transparent;
+            color: var(--slate);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-pill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-balanced);
+            transition: left 0.5s ease;
+            z-index: -1;
+        }
+
+        .nav-pill:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .nav-pill:hover::before {
+            left: 0;
+        }
+
+        .nav-pill.active {
+            background: var(--gradient-balanced);
+            color: white;
+            border-color: transparent;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(220, 38, 38, 0.3);
+        }
+
+        /* Enhanced Cards with glassmorphism */
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            margin-bottom: 2.5rem;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--gradient-balanced);
+            background-size: 200% auto;
+            animation: gradientShift 8s ease infinite;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.15);
+        }
+
+        .card h2 {
+            color: var(--midnight);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-weight: 800;
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-tender);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 181, 216, 0.3);
+            transition: all 0.3s ease;
+            letter-spacing: -0.5px;
+        }
+
+        .card:hover .icon {
+            transform: rotate(5deg) scale(1.1);
+        }
+
+        .icon.fierce {
+            background: var(--gradient-fierce);
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.3);
+        }
+
+        .icon-shape {
+            width: 24px;
+            height: 24px;
+            background: white;
+            opacity: 0.9;
+        }
+
+        .icon-circle {
+            border-radius: 50%;
+        }
+
+        .icon-square {
+            border-radius: 4px;
+        }
+
+        .icon-diamond {
+            transform: rotate(45deg);
+            border-radius: 4px;
+        }
+
+        .icon-heart {
+            width: 20px;
+            height: 20px;
+            background: white;
+            transform: rotate(-45deg);
+            border-radius: 50% 50% 0 0;
+            position: relative;
+        }
+
+        .icon-heart::before,
+        .icon-heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .icon-heart::before {
+            top: 0;
+            left: -10px;
+        }
+
+        .icon-heart::after {
+            top: -10px;
+            left: 0;
+        }
+
+        /* Meditation Section */
+        .meditation-container {
+            background: linear-gradient(135deg, rgba(255, 181, 216, 0.1), rgba(230, 213, 245, 0.1));
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 181, 216, 0.3);
+        }
+
+        .meditation-quote {
+            text-align: center;
+            font-size: 1.4rem;
+            font-style: italic;
+            color: var(--midnight);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            position: relative;
+            padding: 2rem;
+        }
+
+        .meditation-quote::before,
+        .meditation-quote::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--fierce-crimson);
+            opacity: 0.3;
+            position: absolute;
+        }
+
+        .meditation-quote::before {
+            top: 0;
+            left: 0;
+        }
+
+        .meditation-quote::after {
+            bottom: -20px;
+            right: 20px;
+        }
+
+        .meditation-text {
+            color: var(--slate);
+            line-height: 2;
+            font-size: 1.05rem;
+        }
+
+        .meditation-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .meditation-text strong {
+            color: var(--midnight);
+            font-weight: 700;
+        }
+
+        /* Duality Display */
+        .duality-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .duality-side {
+            padding: 2rem;
+            border-radius: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .duality-side::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .duality-side:hover::before {
+            opacity: 1;
+        }
+
+        .tender-side {
+            background: linear-gradient(135deg, rgba(255, 181, 216, 0.15), rgba(230, 213, 245, 0.15));
+            border: 2px solid rgba(255, 181, 216, 0.4);
+        }
+
+        .tender-side::before {
+            background: radial-gradient(circle at center, rgba(255, 181, 216, 0.2), transparent);
+        }
+
+        .fierce-side {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(245, 158, 11, 0.15));
+            border: 2px solid rgba(220, 38, 38, 0.4);
+        }
+
+        .fierce-side::before {
+            background: radial-gradient(circle at center, rgba(220, 38, 38, 0.2), transparent);
+        }
+
+        .duality-side:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .duality-side h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tender-side h3 {
+            color: #DC2849;
+        }
+
+        .fierce-side h3 {
+            color: #DC2626;
+        }
+
+        .duality-side ul {
+            list-style: none;
+            color: var(--slate);
+            line-height: 2;
+            position: relative;
+            z-index: 1;
+        }
+
+        .duality-side li::before {
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .tender-side li::before {
+            content: '🌸';
+        }
+
+        .fierce-side li::before {
+            content: '🔥';
+        }
+
+        /* Enhanced Station Grid */
+        .station-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .station-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            padding: 2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .station-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-balanced);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .station-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .station-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+            border-color: rgba(220, 38, 38, 0.3);
+        }
+
+        .station-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-tender);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(255, 181, 216, 0.3);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .station-card:hover .station-icon {
+            transform: scale(1.15) rotate(10deg);
+            background: var(--gradient-fierce);
+            box-shadow: 0 10px 30px rgba(220, 38, 38, 0.4);
+        }
+
+        .station-card h3 {
+            color: var(--midnight);
+            margin-bottom: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .station-subtitle {
+            color: var(--fierce-crimson);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .station-description {
+            color: var(--slate);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .station-prompts {
+            background: rgba(255, 255, 255, 0.5);
+            padding: 1.25rem;
+            border-radius: 12px;
+            border-left: 4px solid var(--fierce-gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        .station-prompts strong {
+            color: var(--midnight);
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        .station-prompts p {
+            color: var(--slate);
+            line-height: 1.7;
+            font-size: 0.9rem;
+        }
+
+        /* Enhanced Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            animation: modalFadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 3rem;
+            position: relative;
+            animation: modalSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 30px 90px rgba(0,0,0,0.3);
+        }
+
+        @keyframes modalSlideUp {
+            from { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.95);
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(220, 38, 38, 0.1);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--fierce-crimson);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--fierce-crimson);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .modal-header {
+            margin-bottom: 2rem;
+        }
+
+        .modal-header h2 {
+            font-size: 2.2rem;
+            background: var(--gradient-balanced);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-subtitle {
+            color: var(--fierce-crimson);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+        }
+
+        .prompt-list {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .prompt-list li {
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(135deg, rgba(255, 181, 216, 0.1), rgba(220, 38, 38, 0.05));
+            border-radius: 12px;
+            border-left: 4px solid var(--fierce-crimson);
+            color: var(--slate);
+            line-height: 1.7;
+            transition: all 0.3s ease;
+        }
+
+        .prompt-list li:hover {
+            transform: translateX(5px);
+            background: linear-gradient(135deg, rgba(255, 181, 216, 0.15), rgba(220, 38, 38, 0.1));
+            box-shadow: 0 5px 20px rgba(220, 38, 38, 0.1);
+        }
+
+        /* Enhanced Buttons */
+        .btn {
+            padding: 1rem 2.5rem;
+            background: var(--gradient-balanced);
+            background-size: 200% auto;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(220, 38, 38, 0.4);
+            background-position: right center;
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Integration Section */
+        .integration-questions {
+            background: linear-gradient(135deg, rgba(255, 181, 216, 0.08), rgba(230, 213, 245, 0.08));
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+        }
+
+        .integration-questions h3 {
+            color: var(--midnight);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+        }
+
+        .question-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            border-left: 4px solid var(--fierce-gold);
+            transition: all 0.3s ease;
+        }
+
+        .question-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .question-card p {
+            color: var(--slate);
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.1rem; }
+            .container { padding: 2rem 1rem; }
+            .card { padding: 2rem; }
+            .nav-pills { flex-direction: column; align-items: stretch; }
+            .duality-container { grid-template-columns: 1fr; }
+            .station-grid { grid-template-columns: 1fr; }
+            .modal-content { padding: 2rem; }
+        }
+
+        /* Scroll animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .fade-in-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 249, 240, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-balanced);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gradient-fierce);
+        }
+    </style>
+</head>
+<body>
+    <!-- Enhanced Floating Background Elements -->
+    <div class="bg-element bg-element1 bg-tender"></div>
+    <div class="bg-element bg-element2 bg-fierce"></div>
+    <div class="bg-element bg-element3 bg-tender"></div>
+    <div class="bg-element bg-element4 bg-fierce"></div>
+
+    <div class="container">
+        <!-- Enhanced Header -->
+        <div class="header">
+            <h1>Tender & Fierce</h1>
+            <p class="subtitle">An Expressive Arts Journey in Wholeness</p>
+            <p class="tagline">Where Softness Meets Strength • Where Vulnerability Dances with Power</p>
+        </div>
+
+        <!-- Navigation -->
+        <div class="nav-pills">
+            <button class="nav-pill active" onclick="showPage(0)">
+                🌸 Introduction
+            </button>
+            <button class="nav-pill" onclick="showPage(1)">
+                🎨 Creative Stations
+            </button>
+            <button class="nav-pill" onclick="showPage(2)">
+                ✨ Integration
+            </button>
+        </div>
+
+        <!-- Page 1: Introduction & Psychoeducation -->
+        <div class="page active" id="page1">
+            <!-- Opening Meditation -->
+            <div class="card fade-in-section">
+                <h2>
+                    <div class="icon">🕊️</div>
+                    Opening Meditation: Holding Both
+                </h2>
+                
+                <div class="meditation-container">
+                    <div class="meditation-quote">
+                        "The most beautiful people we have known are those who have known defeat, known suffering, 
+                        known struggle, known loss, and have found their way out of the depths. These persons have 
+                        an appreciation, a sensitivity, and an understanding of life that fills them with compassion, 
+                        gentleness, and a deep loving concern. Beautiful people do not just happen."
+                        <br><br>
+                        <em>— Elisabeth Kübler-Ross</em>
+                    </div>
+                    
+                    <div class="meditation-text">
+                        <p><strong>Find a comfortable seat.</strong> Allow your body to be supported. Notice where you can soften, and where you need to remain strong to hold yourself upright.</p>
+                        
+                        <p>Place one hand on your heart, one hand on your belly. Feel your breath moving through your body—gentle yet powerful, tender yet fierce.</p>
+                        
+                        <p><strong>Bring to mind a moment when you were tender with yourself or another.</strong> Perhaps you offered comfort, spoke kindly, moved gently. Notice the quality of that tenderness. Where do you feel it in your body?</p>
+                        
+                        <p><strong>Now bring to mind a moment when you were fierce.</strong> Perhaps you stood up for yourself or someone you love, set a boundary, said no, claimed your space. Notice the quality of that fierceness. Where do you feel it in your body?</p>
+                        
+                        <p><strong>Can you feel how you need both?</strong> How tenderness without fierceness leaves you vulnerable to harm? How fierceness without tenderness becomes cruelty?</p>
+                        
+                        <p>Today, we explore the both/and of these essential qualities. We practice holding soft and strong, gentle and powerful, yielding and resisting—all at once.</p>
+                        
+                        <p><strong>When you're ready, open your eyes.</strong> Carry this awareness into your creative exploration.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Psychoeducation -->
+            <div class="card fade-in-section">
+                <h2>
+                    <div class="icon fierce">💎</div>
+                    Understanding Tender & Fierce
+                </h2>
+                
+                <p style="color: var(--slate); line-height: 2; margin-bottom: 2rem; font-size: 1.05rem;">
+                    We live in a world that often asks us to choose: be soft or be strong. Be kind or be powerful. 
+                    Be vulnerable or be protected. But wholeness requires us to hold both—to be tender enough to 
+                    stay open to life, and fierce enough to protect what matters.
+                </p>
+
+                <div class="duality-container">
+                    <div class="duality-side tender-side">
+                        <h3>🌸 The Tender</h3>
+                        <ul>
+                            <li>Softness that receives</li>
+                            <li>Vulnerability that connects</li>
+                            <li>Gentleness that heals</li>
+                            <li>Compassion that holds</li>
+                            <li>Openness that allows</li>
+                            <li>Patience that waits</li>
+                            <li>Kindness that nourishes</li>
+                        </ul>
+                        <p style="margin-top: 1.5rem; color: var(--slate); font-style: italic;">
+                            Without tenderness, we become hard, defended, and disconnected from ourselves and others.
+                        </p>
+                    </div>
+                    
+                    <div class="duality-side fierce-side">
+                        <h3>🔥 The Fierce</h3>
+                        <ul>
+                            <li>Strength that stands</li>
+                            <li>Boundaries that protect</li>
+                            <li>Power that claims space</li>
+                            <li>Anger that defends</li>
+                            <li>Clarity that discerns</li>
+                            <li>Courage that acts</li>
+                            <li>Truth that cuts through</li>
+                        </ul>
+                        <p style="margin-top: 1.5rem; color: var(--slate); font-style: italic;">
+                            Without fierceness, we become depleted, resentful, and unable to protect what we hold sacred.
+                        </p>
+                    </div>
+                </div>
+
+                <div style="background: linear-gradient(135deg, rgba(220, 38, 38, 0.1), rgba(255, 181, 216, 0.1)); 
+                            padding: 2rem; border-radius: 16px; margin-top: 2rem;">
+                    <h3 style="color: var(--midnight); margin-bottom: 1rem;">The Integration: Both/And</h3>
+                    <p style="color: var(--slate); line-height: 2;">
+                        <strong>True power comes from integration.</strong> The tender warrior. The fierce nurturer. 
+                        The compassionate boundary-setter. These aren't contradictions—they're the full spectrum of 
+                        what it means to be wholly human. Today's creative exploration invites you to find where these 
+                        qualities meet in your own experience, and to express them through art.
+                    </p>
+                </div>
+            </div>
+
+            <!-- When Do We Need Each? -->
+            <div class="card fade-in-section">
+                <h2>
+                    <div class="icon">🌓</div>
+                    When Do We Need Each Quality?
+                </h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div style="background: rgba(255, 181, 216, 0.1); padding: 1.5rem; border-radius: 16px;">
+                        <h3 style="color: #DC2849; margin-bottom: 1rem;">Tender Times 🌸</h3>
+                        <ul style="color: var(--slate); line-height: 2; list-style: none;">
+                            <li>• When we or others are hurting</li>
+                            <li>• In moments of grief or loss</li>
+                            <li>• When learning something new</li>
+                            <li>• During intimate connection</li>
+                            <li>• When we need to rest and restore</li>
+                            <li>• While caring for children or elders</li>
+                            <li>• In the face of our own imperfection</li>
+                        </ul>
+                    </div>
+                    
+                    <div style="background: rgba(220, 38, 38, 0.1); padding: 1.5rem; border-radius: 16px;">
+                        <h3 style="color: var(--fierce-crimson); margin-bottom: 1rem;">Fierce Times 🔥</h3>
+                        <ul style="color: var(--slate); line-height: 2; list-style: none;">
+                            <li>• When boundaries are crossed</li>
+                            <li>• In the face of injustice</li>
+                            <li>• When protecting loved ones</li>
+                            <li>• During necessary endings</li>
+                            <li>• When claiming our worth</li>
+                            <li>• While standing up for beliefs</li>
+                            <li>• In resistance to harm</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2.5rem;">
+                    <button class="btn" onclick="showPage(1)">
+                        Begin Your Creative Journey →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 2: Creative Stations -->
+        <div class="page" id="page2">
+            <div class="card fade-in-section">
+                <h2>
+                    <div class="icon fierce">🎨</div>
+                    Creative Expression Stations
+                </h2>
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.8; font-size: 1.05rem;">
+                    Choose any station that calls to you. There's no right order or required number. 
+                    Follow what your tender or fierce parts need to express today. Click each station to 
+                    see detailed prompts and begin your creative exploration.
+                </p>
+
+                <div class="station-grid">
+                    <!-- Visual Arts Station -->
+                    <div class="station-card" onclick="openModal('visual')">
+                        <div class="station-icon">🎨</div>
+                        <h3>Split Self-Portrait</h3>
+                        <p class="station-subtitle">Visual Arts</p>
+                        <p class="station-description">
+                            Create a mandala, collage, or drawing with one half representing your tender qualities 
+                            and the other half your fierce qualities. Use colors, textures, and shapes to show the 
+                            contrast and connection between these aspects of yourself.
+                        </p>
+                        <div class="station-prompts">
+                            <strong>Explore:</strong>
+                            <p>What colors feel tender to you? What shapes feel fierce? Where do they meet? 
+                            What happens at the boundary between soft and strong?</p>
+                        </div>
+                    </div>
+
+                    <!-- Movement Station -->
+                    <div class="station-card" onclick="openModal('movement')">
+                        <div class="station-icon">💃</div>
+                        <h3>The Dance of Duality</h3>
+                        <p class="station-subtitle">Movement & Dance</p>
+                        <p class="station-description">
+                            Embody tenderness and fierceness through movement. Start with tender—how does your 
+                            body move when soft and open? Then fierce—how do you move when powerful and protected? 
+                            Finally, can you dance the transition between them?
+                        </p>
+                        <div class="station-prompts">
+                            <strong>Explore:</strong>
+                            <p>What does it feel like in your body to be tender? To be fierce? Can you move 
+                            fluidly between both? Where do you get stuck?</p>
+                        </div>
+                    </div>
+
+                    <!-- Music Station -->
+                    <div class="station-card" onclick="openModal('music')">
+                        <div class="station-icon">🎵</div>
+                        <h3>Tender & Fierce Soundscape</h3>
+                        <p class="station-subtitle">Music & Sound</p>
+                        <p class="station-description">
+                            Create a playlist, compose a piece, or use your voice and body percussion to express 
+                            both qualities. Start with tender sounds (soft, flowing, gentle) and transition into 
+                            fierce sounds (strong, rhythmic, powerful). Or layer them together.
+                        </p>
+                        <div class="station-prompts">
+                            <strong>Explore:</strong>
+                            <p>What does tenderness sound like in your voice? What does fierceness sound like? 
+                            Can they harmonize, or do they need to alternate?</p>
+                        </div>
+                    </div>
+
+                    <!-- Poetry Station -->
+                    <div class="station-card" onclick="openModal('poetry')">
+                        <div class="station-icon">✍️</div>
+                        <h3>Poems of Power & Softness</h3>
+                        <p class="station-subtitle">Poetry & Writing</p>
+                        <p class="station-description">
+                            Write poetry that captures the paradox of being both tender and fierce. Perhaps write 
+                            two poems—one from each voice—or a single poem that weaves them together. Use metaphor, 
+                            imagery, and rhythm to express both qualities.
+                        </p>
+                        <div class="station-prompts">
+                            <strong>Explore:</strong>
+                            <p>What images capture tenderness for you? What words carry fierceness? How do you 
+                            write about holding both at once?</p>
+                        </div>
+                    </div>
+
+                    <!-- Creative Nonfiction Station -->
+                    <div class="station-card" onclick="openModal('nonfiction')">
+                        <div class="station-icon">📖</div>
+                        <h3>Stories of Both/And</h3>
+                        <p class="station-subtitle">Creative Nonfiction</p>
+                        <p class="station-description">
+                            Write about a time you needed to be both tender and fierce. Perhaps you set a boundary 
+                            with compassion, or stood up for someone with love. Tell the story of when you held both 
+                            qualities, or when you learned you needed both.
+                        </p>
+                        <div class="station-prompts">
+                            <strong>Explore:</strong>
+                            <p>When have you been a "tender warrior"? When have you protected yourself or others 
+                            while staying openhearted? What did you learn?</p>
+                        </div>
+                    </div>
+
+                    <!-- Drama Station -->
+                    <div class="station-card" onclick="openModal('drama')">
+                        <div class="station-icon">🎭</div>
+                        <h3>Embodying the Paradox</h3>
+                        <p class="station-subtitle">Drama & Performance</p>
+                        <p class="station-description">
+                            Create and perform a scene or monologue where you embody both qualities. Perhaps stage 
+                            a conversation between your tender self and your fierce self. Use gesture, voice, and 
+                            presence to bring both aspects to life.
+                        </p>
+                        <div class="station-prompts">
+                            <strong>Explore:</strong>
+                            <p>How does your tender self stand? Speak? Move? How does your fierce self differ? 
+                            Can they dialogue? What do they need from each other?</p>
+                        </div>
+                    </div>
+
+                    <!-- Fashion Station -->
+                    <div class="station-card" onclick="openModal('fashion')">
+                        <div class="station-icon">👑</div>
+                        <h3>Adorning Power & Softness</h3>
+                        <p class="station-subtitle">Fashion & Adornment</p>
+                        <p class="station-description">
+                            Create wearable art or choose clothing/accessories that express both tender and fierce. 
+                            Perhaps combine soft fabrics with bold jewelry, or gentle colors with strong silhouettes. 
+                            Dress yourself as someone who embodies both.
+                        </p>
+                        <div class="station-prompts">
+                            <strong>Explore:</strong>
+                            <p>What do you wear when you want to feel tender? When you need to feel fierce? 
+                            How can you combine them? What would the "tender warrior" wear?</p>
+                        </div>
+                    </div>
+
+                    <!-- Open Intuitive Station -->
+                    <div class="station-card" onclick="openModal('intuitive')">
+                        <div class="station-icon">✨</div>
+                        <h3>Free Flow Integration</h3>
+                        <p class="station-subtitle">Open Intuitive Art</p>
+                        <p class="station-description">
+                            This is your space for completely unstructured creation. Follow whatever impulse arises. 
+                            Combine mediums. Let your tender and fierce parts lead you. Trust what wants to emerge 
+                            without planning or control.
+                        </p>
+                        <div class="station-prompts">
+                            <strong>Explore:</strong>
+                            <p>What wants to be expressed right now? What combination of mediums calls to you? 
+                            How do tender and fierce show up when you don't overthink it?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 3rem;">
+                    <button class="btn" onclick="showPage(2)">
+                        Move to Integration →
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 3: Integration -->
+        <div class="page" id="page3">
+            <div class="card fade-in-section">
+                <h2>
+                    <div class="icon">🌟</div>
+                    Integration & Reflection
+                </h2>
+                
+                <p style="color: var(--slate); margin-bottom: 2rem; line-height: 1.8; font-size: 1.05rem;">
+                    Take time to reflect on your creative exploration. What emerged? What surprised you? 
+                    What did you learn about your tender and fierce qualities?
+                </p>
+
+                <div class="integration-questions">
+                    <h3>Reflection Prompts</h3>
+                    
+                    <div class="question-card">
+                        <p><strong>Which quality was easier to express—tender or fierce?</strong> What does that tell you about yourself?</p>
+                    </div>
+
+                    <div class="question-card">
+                        <p><strong>Where in your life right now do you need more tenderness?</strong> More fierceness? How can you cultivate what's needed?</p>
+                    </div>
+
+                    <div class="question-card">
+                        <p><strong>What did you discover about how these qualities relate to each other in you?</strong> Are they in conflict? In harmony? Separate? Integrated?</p>
+                    </div>
+
+                    <div class="question-card">
+                        <p><strong>If you could send a message from your fierce self to your tender self (or vice versa), what would it be?</strong></p>
+                    </div>
+
+                    <div class="question-card">
+                        <p><strong>What creative expression surprised you most today?</strong> What wants to be continued or explored further?</p>
+                    </div>
+
+                    <div class="question-card">
+                        <p><strong>How do you want to carry the integration of tender and fierce forward into your life?</strong></p>
+                    </div>
+                </div>
+
+                <div style="background: var(--gradient-balanced); padding: 2.5rem; border-radius: 20px; 
+                            text-align: center; margin-top: 3rem; color: white;">
+                    <h3 style="color: white; font-size: 1.8rem; margin-bottom: 1rem;">Closing Blessing</h3>
+                    <p style="font-size: 1.2rem; line-height: 2; font-style: italic;">
+                        "May you be tender with yourself and fierce in your truth.<br>
+                        May you hold softness and strength as two hands in prayer.<br>
+                        May you know that your wholeness includes both,<br>
+                        and that you are complete exactly as you are."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for Station Details -->
+    <div class="modal" id="stationModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <div class="modal-header">
+                <h2 id="modalTitle"></h2>
+                <p class="modal-subtitle" id="modalSubtitle"></p>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        function showPage(pageIndex) {
+            const pages = document.querySelectorAll('.page');
+            const pills = document.querySelectorAll('.nav-pill');
+            
+            pages.forEach((page, index) => {
+                page.classList.toggle('active', index === pageIndex);
+            });
+            
+            pills.forEach((pill, index) => {
+                pill.classList.toggle('active', index === pageIndex);
+            });
+
+            // Scroll to top smoothly
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Station Modal Data
+        const stationData = {
+            visual: {
+                title: "🎨 Split Self-Portrait",
+                subtitle: "Visual Arts Exploration",
+                prompts: [
+                    "Create a mandala with tender colors/shapes on one half, fierce on the other",
+                    "Make a collage showing soft textures meeting bold imagery",
+                    "Paint your tender self in watercolors, your fierce self in acrylics",
+                    "Draw with your non-dominant hand for tenderness, dominant for fierceness",
+                    "Use soft pastels and hard charcoal in the same piece",
+                    "Create an abstract expression of the meeting place between soft and strong"
+                ],
+                materials: "Suggested materials: paper, paints, pastels, markers, magazines for collage, charcoal, mixed media"
+            },
+            movement: {
+                title: "💃 The Dance of Duality",
+                subtitle: "Movement & Dance Exploration",
+                prompts: [
+                    "Begin with tender movements—soft, flowing, yielding, receiving",
+                    "Transition to fierce movements—strong, grounded, powerful, expansive",
+                    "Improvise the conversation between tender and fierce in your body",
+                    "Dance your tender self approaching your fierce self (and vice versa)",
+                    "Move with one quality in your upper body, another in your lower body",
+                    "Create a movement phrase that embodies both simultaneously"
+                ],
+                materials: "Space to move, comfortable clothing, optional music"
+            },
+            music: {
+                title: "🎵 Tender & Fierce Soundscape",
+                subtitle: "Music & Sound Exploration",
+                prompts: [
+                    "Create a playlist: first half tender songs, second half fierce songs",
+                    "Use your voice—sing or speak tenderly, then fiercely",
+                    "Make body percussion: soft sounds (brushing, patting) then strong (clapping, stomping)",
+                    "If you have instruments, play gentle melodies then bold rhythms",
+                    "Record sounds from nature or your environment that feel tender vs fierce",
+                    "Compose a piece that layers soft and strong sounds simultaneously"
+                ],
+                materials: "Your voice, body percussion, instruments if available, recording device"
+            },
+            poetry: {
+                title: "✍️ Poems of Power & Softness",
+                subtitle: "Poetry & Writing Exploration",
+                prompts: [
+                    "Write 'I am tender when...' and 'I am fierce when...' list poems",
+                    "Create a poem in the voice of your tender self, then your fierce self",
+                    "Write about a moment when you held both qualities at once",
+                    "Use nature metaphors: petals and thorns, silk and steel, water and fire",
+                    "Alternate lines—one tender, one fierce—throughout the poem",
+                    "Write a love letter from your fierce self to your tender self"
+                ],
+                materials: "Paper, pen, or digital writing space"
+            },
+            nonfiction: {
+                title: "📖 Stories of Both/And",
+                subtitle: "Creative Nonfiction Exploration",
+                prompts: [
+                    "Write about setting a boundary with compassion",
+                    "Describe a time you stood up for someone with love in your heart",
+                    "Tell the story of learning you needed both tender and fierce",
+                    "Write about a person in your life who embodies both qualities",
+                    "Describe your journey from being only one to embracing both",
+                    "Reflect on when you were too tender, then too fierce, then found balance"
+                ],
+                materials: "Paper, pen, or digital writing space"
+            },
+            drama: {
+                title: "🎭 Embodying the Paradox",
+                subtitle: "Drama & Performance Exploration",
+                prompts: [
+                    "Stage a dialogue between your tender voice and fierce voice",
+                    "Create a monologue that shifts from one quality to the other",
+                    "Embody a 'tender warrior'—what do they look like? Sound like?",
+                    "Act out a scene where you need to be both tender and fierce",
+                    "Use different postures and gestures for each quality",
+                    "Perform a transformation: start as only one, become integrated"
+                ],
+                materials: "Space to perform, props if desired"
+            },
+            fashion: {
+                title: "👑 Adorning Power & Softness",
+                subtitle: "Fashion & Adornment Exploration",
+                prompts: [
+                    "Choose soft fabrics in bold colors (or vice versa)",
+                    "Combine delicate jewelry with strong, architectural pieces",
+                    "Create a wearable art piece that shows both qualities",
+                    "Dress one side of your body tender, one side fierce",
+                    "Use makeup or face paint to express both aspects",
+                    "Design an outfit for someone who is both tender and fierce"
+                ],
+                materials: "Clothing, accessories, fabric, jewelry, makeup"
+            },
+            intuitive: {
+                title: "✨ Free Flow Integration",
+                subtitle: "Open Intuitive Exploration",
+                prompts: [
+                    "Start creating without a plan—let tender or fierce lead",
+                    "Switch between mediums as impulses arise",
+                    "Combine multiple stations' materials in one piece",
+                    "Follow your body's wisdom about what wants to be expressed",
+                    "Create until you feel complete, without forcing an endpoint",
+                    "Trust the process—there is no wrong way to do this"
+                ],
+                materials: "Whatever calls to you—all materials available"
+            }
+        };
+
+        // Modal Functions
+        function openModal(station) {
+            const modal = document.getElementById('stationModal');
+            const data = stationData[station];
+            
+            document.getElementById('modalTitle').textContent = data.title;
+            document.getElementById('modalSubtitle').textContent = data.subtitle;
+            
+            let promptsHTML = '<h3 style="color: var(--midnight); margin-bottom: 1rem;">Creative Prompts:</h3><ul class="prompt-list">';
+            data.prompts.forEach(prompt => {
+                promptsHTML += `<li>${prompt}</li>`;
+            });
+            promptsHTML += '</ul>';
+            promptsHTML += `<p style="background: rgba(245, 158, 11, 0.1); padding: 1rem; border-radius: 12px; margin-top: 1.5rem; color: var(--slate);"><strong>Materials:</strong> ${data.materials}</p>`;
+            
+            document.getElementById('modalBody').innerHTML = promptsHTML;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('stationModal').classList.remove('active');
+        }
+
+        // Close modal on background click
+        document.getElementById('stationModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.fade-in-section').forEach(el => {
+                observer.observe(el);
+            });
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
